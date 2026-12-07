@@ -47,21 +47,6 @@
 
   /* ---------- document chrome ---------- */
   .doc { max-width: 1480px; margin: 0 auto; padding: 32px 24px 80px; }
-  .doc-head {
-    background: var(--navy);
-    color: #fff;
-    border-radius: 6px;
-    padding: 28px 32px;
-    display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;
-  }
-  .doc-head h1 { font-family: var(--f-primary); font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: .5px; text-transform: uppercase; margin: 0 0 6px; }
-  .doc-head p { margin: 0; color: #b9c6d6; font-size: 14px; max-width: 720px; }
-  .doc-head .logo-chip { background: #fff; border-radius: 6px; padding: 10px 16px; width: 200px; flex: none; }
-  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-size: 12px; color: #dce4ee; }
-  .legend span { display: inline-flex; align-items: center; gap: 8px; }
-  .legend i { display: inline-block; width: 22px; height: 12px; border: 1.5px dashed var(--note-line); border-radius: 2px; }
-  .legend b { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; background: var(--note); color: #fff; font-size: 10px; align-items: center; justify-content: center; font-style: normal; }
-
   .section { margin-top: 48px; }
   .section:first-child { margin-top: 0; }
   .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
@@ -155,6 +140,7 @@
   .ff-img { width: 72px; height: 72px; object-fit: contain; border: 1px solid #e3e8ec; border-radius: 4px; background: #fff; flex: none; }
   .ff-name { font-size: 14px; line-height: 1.35; font-weight: 600; }
   .ff-price { margin-top: 4px; font-family: var(--f-secondary); font-weight: 500; font-size: 18px; color: var(--orange); }
+  .ff-compare { margin-left: 8px; font-weight: 400; font-size: 14px; color: #a5a9b0; text-decoration: line-through; }
   .ff-lbl { display: block; font-size: 12px; text-transform: uppercase; color: #5b6b7a; margin: 14px 0 6px; letter-spacing: .4px; }
   .sel {
     width: 100%; border: 1px solid #b9c4ce; border-radius: 4px; padding: 11px 40px 11px 12px; font-size: 14px; background-color: #fff; color: #1d2a3a;
@@ -195,7 +181,7 @@
   .item-price .q { font-size: 12px; color: var(--grey); }
   .remove { margin-left: auto; font-family: var(--f-primary); font-size: 12px; color: var(--orange); text-decoration: underline; background: none; border: 0; padding: 0; text-transform: uppercase; }
   .child {
-    margin: 0 18px 14px 32px; padding: 4px 14px; display: flex; gap: 12px; align-items: flex-start;
+    margin: 0 18px 14px 32px; padding: 4px 0 4px 14px; display: flex; gap: 12px; align-items: flex-start;
     background: none; border-left: 3px solid var(--cyan); position: relative;
   }
   .child::before { content: ''; position: absolute; left: -17px; top: -10px; width: 14px; height: 30px; border-left: 1.5px solid #9fb3c4; border-bottom: 1.5px solid #9fb3c4; border-bottom-left-radius: 6px; }
@@ -203,9 +189,10 @@
   .child .c-main { flex: 1; min-width: 0; }
   .badge { display: inline-block; font-family: var(--f-primary); font-size: 11px; letter-spacing: .5px; text-transform: uppercase; background: var(--cyan); color: #fff; padding: 2px 8px; border-radius: 2px; margin-bottom: 4px; }
   .child .c-title { font-size: 13px; font-weight: 600; color: var(--main); line-height: 1.3; }
-  .child .c-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .child .c-row { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
   .child .c-row .sel { padding: 7px 34px 7px 10px; font-size: 12px; background-position: right 10px center; flex: 1; min-width: 0; }
-  .child .c-price { font-weight: 500; font-size: 16px; color: var(--orange); white-space: nowrap; }
+  .child .c-price { flex: none; font-weight: 500; font-size: 16px; color: var(--orange); white-space: nowrap; }
+  .child .c-compare { font-size: 13px; color: #a5a9b0; text-decoration: line-through; }
   .child .c-terms { font-size: 11px; color: var(--grey); margin-top: 6px; }
   .c-freq { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: var(--light-blue); }
   .c-freq span { color: var(--cyan); }
@@ -237,31 +224,6 @@
   .tb-btn:hover { border-color: var(--note); color: var(--note); }
   .tb-state { font-size: 12px; color: var(--grey); margin-left: auto; }
   .tb-state b { color: var(--main); }
-
-  /* ---------- cart page ---------- */
-  .cartpage { display: grid; grid-template-columns: 1fr 360px; gap: 28px; padding: 22px 28px 30px; }
-  .ct-head { display: grid; grid-template-columns: 1fr 90px 110px 90px; font-size: 12px; text-transform: uppercase; color: var(--light-blue); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-  .ct-head span:not(:first-child) { text-align: right; }
-  .ct-row { display: grid; grid-template-columns: 1fr 90px 110px 90px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
-  .ct-row > .num { text-align: right; font-family: var(--f-primary); font-size: 17px; color: var(--main); }
-  .ct-prod { display: flex; gap: 14px; }
-  .ct-prod img { width: 96px; flex: none; }
-  .ct-title { font-size: 14px; color: var(--main); line-height: 1.4; }
-  .checks { font-family: var(--f-primary); font-size: 11px; color: var(--orange); margin-top: 6px; }
-  .ct-qty { justify-self: end; display: flex; border: 1px solid var(--main); border-radius: 3px; }
-  .ct-qty i, .ct-qty span { width: 28px; text-align: center; font-style: normal; padding: 4px 0; }
-  .ct-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 90px 110px 90px; align-items: start; margin: 14px 0 4px 34px; padding: 4px 0 4px 14px; background: none; border-left: 3px solid var(--cyan); border-radius: 0 4px 4px 0; }
-  .ct-child .ct-title { font-size: 13px; }
-  .ct-child .badge { font-size: 10px; padding: 1px 6px; margin-bottom: 2px; }
-  .ct-child .ct-prod img { width: 48px; height: 48px; object-fit: contain; background: #fff; border: 1px solid #d6e3e6; border-radius: 4px; }
-  .ct-child .num { text-align: right; font-family: var(--f-primary); font-size: 15px; padding-right: 0; }
-  .ct-child .num.free { color: var(--orange); }
-  .sum { border: 1px solid var(--main); padding: 16px 16px 18px; align-self: start; }
-  .sum .r { display: flex; justify-content: space-between; font-size: 14px; color: var(--main); margin-bottom: 6px; }
-  .sum .total { display: flex; justify-content: space-between; font-family: var(--f-primary); font-size: 28px; color: var(--main); border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
-  .consent { font-size: 11px; color: var(--light-blue); line-height: 1.6; margin-top: 12px; }
-  .consent u { text-decoration: underline; }
-
   /* mobile pdp */
   .m-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); }
   .m-header .s-logo { width: 130px; }
@@ -287,7 +249,7 @@
   .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 6px; font-size: 13px; transition: .3s; z-index: 50; box-shadow: 0 10px 24px rgba(0,0,0,.2); pointer-events: none; }
   .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  /* ---------- rules / examples / test ---------- */
+  /* ---------- rules ---------- */
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
   .card { background: #fff; border-radius: 6px; padding: 18px 20px; }
   .card h3 { font-family: var(--f-primary); font-weight: 500; font-size: 17px; text-transform: uppercase; color: var(--main); margin: 0 0 6px; letter-spacing: .3px; }
@@ -295,47 +257,18 @@
   .card .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
   .card .res { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--main); }
   .card .res b { color: var(--orange); font-weight: 600; }
-  .card.ex { border-top: 4px solid var(--navy); }
-  .card.ex .take { margin-top: 10px; font-size: 13px; color: var(--main); background: var(--lighter-grey); padding: 8px 10px; border-radius: 4px; }
-  .card.ex .take b { color: var(--cyan); }
-
-  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .ab-col { background: #fff; border-radius: 6px; padding: 20px; }
-  .ab-col h3 { font-family: var(--f-primary); font-weight: 500; font-size: 20px; text-transform: uppercase; margin: 0 0 4px; color: var(--main); }
-  .ab-col .split { font-family: var(--f-primary); font-size: 34px; color: var(--cyan); line-height: 1.1; }
-  .ab-col p { margin: 6px 0 0; color: var(--light-blue); }
-  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-  .metric { background: #fff; border-radius: 6px; padding: 18px 20px; }
-  .metric .k { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
-  .metric h4 { font-family: var(--f-primary); font-weight: 500; font-size: 18px; text-transform: uppercase; margin: 6px 0 6px; color: var(--main); }
-  .metric ul { margin: 0; padding-left: 18px; color: var(--light-blue); font-size: 13px; }
-  .metric li + li { margin-top: 4px; }
-
-  .questions { background: #fff; border-radius: 6px; padding: 8px 22px; }
-  .q { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-  .q:last-child { border-bottom: 0; }
-  .q b { font-family: var(--f-primary); font-size: 20px; color: var(--orange); width: 26px; flex: none; line-height: 1.2; }
-  .q strong { display: block; color: var(--main); font-weight: 600; }
-  .q span { color: var(--light-blue); font-size: 13px; }
-
-  .foot { margin-top: 40px; text-align: center; font-size: 12px; color: var(--grey); }
 
   @media (max-width: 1180px) {
     .frames { flex-direction: column; align-items: center; }
     .frames > .desk { width: 100%; }
     .flow { grid-template-columns: 1fr; }
     .flow-arrow { justify-content: center; transform: rotate(90deg); }
-    .metrics { grid-template-columns: 1fr; }
   }
   @media (max-width: 860px) {
     .doc { padding: 16px 12px 60px; }
-    .pdp, .cartpage { grid-template-columns: 1fr; }
-    .ab { grid-template-columns: 1fr; }
+    .pdp { grid-template-columns: 1fr; }
     .drawer-wrap .dim { display: none; }
     .promo-bar span:nth-child(n+2), .s-search { display: none; }
-    .ct-head { display: none; }
-    .ct-row, .ct-child { grid-template-columns: 1fr auto; row-gap: 8px; }
-    .ct-row > .num:nth-of-type(1), .ct-child > .num:nth-of-type(1) { display: none; }
   }
   @media (max-width: 420px) {
     .phone { width: 100%; padding: 8px; border-radius: 34px; }
@@ -367,8 +300,8 @@
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-card">
         <div class="step">STEP 2</div>
-        <h3>Cart</h3>
-        <p>The filter is its own line item at $0.00, attached to the unit, with the chosen frequency shown on the line. It can be removed right in the cart.</p>
+        <h3>Side cart</h3>
+        <p>The filter is its own line item at $0.00, attached to the unit. The customer can change the frequency, remove the filter or add it back right in the side cart.</p>
       </div>
       <div class="flow-arrow">&rarr;</div>
       <div class="flow-card">
@@ -424,7 +357,7 @@
                 <div class="panel"><div class="acc-head" style="font-size:16px"><span>Add in-home parts &amp; labor extended warranty from</span></div><div class="w-opts" style="margin-top:12px"><div>2 Years<b>$149.00</b></div><div>4 Years<b>$179.00</b></div><div>5 Years<b>$279.00</b></div><div>10 Years<b>$699.00</b></div></div></div>
                 <div class="panel">
                   <div class="zone" style="margin-bottom:18px">
-                    <span class="pin">1</span><span class="pin r">2</span>
+                    <span class="pin" style="top:20px;left:-6px">1</span><span class="pin r">2</span>
                     <div data-ff="desk"></div>
                   </div>
                   <div class="atc-row zone">
@@ -458,7 +391,7 @@
                   <div class="panel"><div class="acc-head"><span>Filters</span><span class="chev-wrap"><svg class="chev" viewBox="0 0 14 9" fill="none"><path d="M1 1.5l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
                   <div class="panel"><div class="acc-head" style="font-size:15px"><span>Add in-home parts &amp; labor extended warranty from</span></div><div class="w-opts" style="margin-top:12px"><div>2 Years<b>$149.00</b></div><div>4 Years<b>$179.00</b></div><div>5 Years<b>$279.00</b></div><div>10 Years<b>$699.00</b></div></div></div>
                   <div class="zone" style="margin:8px 0">
-                    <span class="pin">1</span>
+                    <span class="pin" style="top:20px;left:-6px">1</span>
                     <div data-ff="mob"></div>
                   </div>
                 </div>
@@ -477,7 +410,7 @@
     <div class="notes">
       <div class="note"><b class="n">1</b><strong>Checked by default</strong>Click the title row to toggle. Unchecked, the block collapses to one line and only the unit is added to the cart.</div>
       <div class="note"><b class="n">2</b><strong>Frequency from Recharge</strong>The three existing Recharge plans (60 / 90 / 180 days, framed by household type). The next-delivery price is shown right in the option, so there are no surprises later.</div>
-      <div class="note"><b class="n">3</b><strong>One click adds both</strong>Add to cart adds the unit and the free filter together. Try it: the cart sections below update.</div>
+      <div class="note"><b class="n">3</b><strong>One click adds both</strong>Add to cart adds the unit and the free filter together. Try it: the side cart below updates.</div>
       <div class="note"><b class="n">4</b><strong>Mobile</strong>Same block above the fold area of the buy box; Add to cart stays sticky at the bottom as today.</div>
     </div>
   </section>
@@ -487,7 +420,7 @@
     <div class="section-head">
       <span class="section-num">03</span>
       <h2>Side cart</h2>
-      <p>The free filter is shown attached to the unit it came with, together with the chosen frequency. It can be removed in one click.</p>
+      <p>The free filter is shown attached to the unit it came with. The customer can change the frequency, remove the filter and add it back.</p>
     </div>
 
     <div class="toolbar">
@@ -519,49 +452,26 @@
     </div>
 
     <div class="notes">
-      <div class="note"><b class="n">5</b><strong>Attached to the unit</strong>Separate line item, visually nested under the unit, with a "Free with your unit" badge and a $0.00 price.</div>
-      <div class="note"><b class="n">6</b><strong>Frequency shown on the line</strong>Chosen on the product page and shown here, with the price of the next deliveries.</div>
-      <div class="note"><b class="n">7</b><strong>Remove = gone</strong>Removing the filter keeps it removed. To get it again, add the unit from the product page with the box checked.</div>
+      <div class="note"><b class="n">5</b><strong>Attached to the unit</strong>Separate line item, visually nested under the unit, with a "Free with your unit" badge, $0.00 next to the crossed-out regular price and the terms: "Free today, then $40.50 every N days. Skip or cancel anytime."</div>
+      <div class="note"><b class="n">6</b><strong>Frequency can be changed in the cart</strong>Preselected from the product page. The customer can switch between 60 / 90 / 180 days right on the line; the terms below update.</div>
+      <div class="note"><b class="n">7</b><strong>Remove and add back</strong>Removing the filter turns the line into an unchecked "Add your free filter" box, same as on the product page. One click adds it back as long as the unit is in the cart.</div>
       <div class="note"><b class="n">8</b><strong>Remove the unit</strong>The free filter is removed automatically, no orphan subscription left in the cart.</div>
       <div class="note"><b class="n">9</b><strong>Same pattern as Premium Delivery</strong>Pre-selected with a clear way out, like the existing "Checkout without premium delivery &amp; protection" link.</div>
     </div>
   </section>
 
-  <!-- ===== 04 CART PAGE ===== -->
-  <section class="section" id="cartpage">
-    <div class="section-head">
-      <span class="section-num">04</span>
-      <h2>Cart page</h2>
-      <p>Same logic as the side cart, in the existing cart table. Shares the state above.</p>
-    </div>
-    <div class="browser">
-      <div class="browser-bar"><i></i><i></i><i></i><span>heatandcool.com/cart</span></div>
-      <div class="site">
-        <div class="s-header">
-          <div class="s-logo" data-logo></div>
-          <div class="s-search">What can we help you find?</div>
-          <div class="s-cart" data-cart-count>Cart 0</div>
-        </div>
-        <div class="cartpage" data-cartpage></div>
-      </div>
-    </div>
-    <div class="notes">
-      <div class="note"><b class="n">10</b><strong>Terms next to the price</strong>"Free today, then $40.50 every N days. Skip or cancel anytime" under the filter line.</div>
-      <div class="note"><b class="n">11</b><strong>Consent already on the page</strong>The cart already shows the recurring-purchase consent text for subscriptions. The free filter uses the same flow.</div>
-    </div>
-  </section>
-
-  <!-- ===== 05 RULES ===== -->
+  <!-- ===== 04 RULES ===== -->
   <section class="section">
     <div class="section-head">
-      <span class="section-num">05</span>
+      <span class="section-num">04</span>
       <h2>Behavior rules</h2>
     </div>
     <div class="cards">
       <div class="card"><span class="tag">Product page</span><h3>Customer unchecks the box</h3><p>Only the unit is added to the cart.</p><div class="res">Result: <b>no filter, no subscription</b></div></div>
-      <div class="card"><span class="tag">Cart</span><h3>Customer removes the filter</h3><p>The filter stays removed and is not added back automatically.</p><div class="res">Result: <b>unit only</b></div></div>
-      <div class="card"><span class="tag">Cart</span><h3>Customer removes the unit</h3><p>The free filter is removed together with the unit.</p><div class="res">Result: <b>empty cart, no orphan subscription</b></div></div>
+      <div class="card"><span class="tag">Side cart</span><h3>Customer removes the filter</h3><p>The filter is not added back automatically. The side cart shows an "Add your free filter" box to add it back in one click.</p><div class="res">Result: <b>unit only, filter can be added back</b></div></div>
+      <div class="card"><span class="tag">Cart</span><h3>Customer removes the unit</h3><p>The free filter is removed together with the unit, in the side cart and on the cart page.</p><div class="res">Result: <b>empty cart, no orphan subscription</b></div></div>
       <div class="card"><span class="tag">Product page</span><h3>Same filter from "Filters"</h3><p>A filter added from the Filters section is a regular purchase and is not free.</p><div class="res">Result: <b>regular price, separate line</b></div></div>
+      <div class="card"><span class="tag">Cart page</span><h3>Filter on the cart page</h3><p>Listed as a regular subscription line under the unit, with its frequency and $0.00. Changing the frequency and adding the filter back are done in the side cart.</p><div class="res">Result: <b>no extra logic on the cart page</b></div></div>
       <div class="card"><span class="tag">Checkout</span><h3>Free only with the unit</h3><p>The $0 price is a checkout discount that only applies when the matching unit is in the order.</p><div class="res">Result: <b>a free filter cannot be bought on its own</b></div></div>
       <div class="card"><span class="tag">After the order</span><h3>Next deliveries</h3><p>Regular subscription price at the chosen frequency. Customer can skip, change frequency or cancel in the Recharge portal.</p><div class="res">Result: <b>$40.50 every 60 / 90 / 180 days</b></div></div>
     </div>
@@ -622,7 +532,7 @@
           '<div class="ff-collapse">' +
             '<div class="ff-body">' +
               '<img class="ff-img" src="' + IMG.filter + '" alt="">' +
-              '<div><div class="ff-name">' + FILTER.title + '</div><div class="ff-price">$0.00</div></div>' +
+              '<div><div class="ff-name">' + FILTER.title + '</div><div class="ff-price">$0.00<span class="ff-compare">' + money(FILTER.regular) + '</span></div></div>' +
             '</div>' +
             '<label class="ff-lbl">Replacement frequency</label>' +
             '<select class="sel" data-freq>' + options(true) + '</select>' +
@@ -642,10 +552,21 @@
       '<div class="c-main">' +
         '<span class="badge">Free with your unit</span>' +
         '<div class="c-title">' + FILTER.title + '</div>' +
-        '<div class="c-row"><div class="c-freq"><span>Subscription:</span> ' + freqText(compact) + '</div><span class="c-price">$0.00</span></div>' +
+        '<div class="c-freq" style="margin-top:8px"><span>Subscription:</span></div>' +
+        '<div class="c-row" style="margin-top:4px"><select class="sel" data-freq aria-label="Delivery frequency">' + options(false, compact) + '</select></div>' +
+        '<div style="margin-top:6px;display:flex;align-items:baseline;gap:8px"><span class="c-price">$0.00</span><span class="c-compare">' + money(FILTER.regular) + '</span></div>' +
         '<div class="c-terms">Free today, then ' + money(FILTER.sub) + ' every ' + state.freq + ' days. Skip or cancel anytime.</div>' +
-        '<div style="margin-top:6px;display:flex;align-items:center;justify-content:flex-end"><button class="remove" data-remove="filter">Remove</button><span class="pin inline">7</span></div>' +
+        '<div style="margin-top:6px;display:flex;align-items:center;justify-content:flex-end"><span class="pin inline" style="margin:0 4px 0 0">7</span><button class="remove" data-remove="filter" style="margin-left:0">Remove</button></div>' +
       '</div></div>';
+  }
+  function offerLine() {
+    return '<div class="ff off" style="margin:0 18px 14px 32px;padding:12px 14px">' +
+      '<div class="ff-head" role="checkbox" tabindex="0" aria-checked="false" data-act="readd">' +
+        '<span class="ff-cb"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>' +
+        '<span class="ff-title" style="font-size:15px">Add your free filter</span>' +
+      '</div>' +
+      '<div class="ff-off-hint" style="font-size:12px;margin-top:6px">Get your first filter <b>FREE</b> (' + money(FILTER.regular) + ' value), then ' + money(FILTER.sub) + ' every ' + state.freq + ' days. Skip or cancel anytime.</div>' +
+    '</div>';
   }
   function freqText(compact) {
     return 'Delivery every ' + state.freq + ' days' + (compact ? '' : ' - ' + plan().who);
@@ -672,7 +593,7 @@
       '</div></div>';
     var filter = state.filter
       ? '<div class="zone" style="margin:4px 8px 0"><span class="pin">5</span><span class="pin r">6</span>' + childLine(mobile) + '</div>'
-      : '';
+      : '<div class="zone" style="margin:4px 8px 0"><span class="pin">7</span>' + offerLine() + '</div>';
     var warranty = '<div class="warranty"><h4>Add in-home extended parts &amp; labor warranty from</h4><div class="w-opts"><div>2 Years<b>$149.00</b></div><div>4 Years<b>$179.00</b></div><div>5 Years<b>$279.00</b></div><div>10 Years<b>$699.00</b></div></div></div>';
     var foot =
       '<div class="d-foot">' +
@@ -687,55 +608,6 @@
     host.innerHTML = head + '<div class="d-body">' + unit + filter + (mobile ? '' : warranty) + '</div>' + foot;
   }
 
-  function renderCartPage(host) {
-    var rows;
-    if (!state.unit) {
-      rows = '<div class="empty"><h4>Your cart is empty</h4>' +
-        (state.lastRemovedUnit ? '<div>The free filter was removed together with the unit.</div>' : '') +
-        '<button data-act="reset">Reset demo</button></div>';
-    } else {
-      var child = state.filter
-        ? '<div class="ct-child zone"><span class="pin">10</span>' +
-            '<div class="ct-prod"><img src="' + IMG.filter + '" alt=""><div style="min-width:0">' +
-              '<span class="badge">Free with your unit</span>' +
-              '<div class="ct-title">' + FILTER.title + '</div>' +
-              '<div class="c-freq" style="margin-top:4px"><span>Subscription:</span> ' + freqText(false) + '</div>' +
-              '<div class="c-terms" style="font-size:11px;color:var(--grey);margin-top:2px">Free today, then ' + money(FILTER.sub) + ' every ' + state.freq + ' days. Skip or cancel anytime.</div>' +
-              '<div style="margin-top:4px"><button class="remove" style="margin-left:0" data-remove="filter">Remove</button></div>' +
-            '</div></div>' +
-            '<span class="num free">$0.00</span>' +
-            '<span class="num" style="font-family:var(--f-secondary);font-size:14px">1</span>' +
-            '<span class="num free">$0.00</span>' +
-          '</div>'
-        : '';
-      rows =
-        '<div class="ct-head"><span>Product</span><span>Price</span><span>Quantity</span><span>Subtotal</span></div>' +
-        '<div class="ct-row">' +
-          '<div class="ct-prod"><img src="' + IMG.unit + '" alt=""><div>' +
-            '<div class="ct-title">' + UNIT.title + '</div>' +
-            '<div class="item-meta"><b>SKU:</b> ' + UNIT.sku + '<br><b>Brand:</b> Klimaire</div>' +
-            '<div class="checks">&#10003; 90-Day Returns &nbsp; &#10003; PRICE Match Plus &nbsp; &#10003; 5 Year Parts 7 Year Compressor Warranty</div>' +
-            '<div style="margin-top:8px"><button class="remove" style="margin-left:0" data-remove="unit">Remove</button></div>' +
-          '</div></div>' +
-          '<span class="num">' + money(UNIT.price) + '</span>' +
-          '<div class="ct-qty"><i>&minus;</i><span>1</span><i>+</i></div>' +
-          '<span class="num">' + money(UNIT.price) + '</span>' +
-          child +
-        '</div>';
-    }
-    var sum =
-      '<div class="sum">' +
-        '<div class="r"><span>Subtotal</span><span>' + money(subtotal()) + '</span></div>' +
-        '<div class="r" style="font-size:12px;color:var(--grey)"><span>Taxes and shipping calculated at checkout</span></div>' +
-        '<div class="total"><span>TOTAL</span><span>' + money(subtotal()) + '</span></div>' +
-        '<div class="prem" style="margin-top:10px"><div class="prem-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><div><h5>Heat &amp; Cool Premium Delivery</h5><p>Protection &amp; Lift Gate Delivery</p></div><span class="pp">' + money(DELIVERY) + '</span></div>' +
-        '<button class="checkout">Protected checkout | ' + money(subtotal() + (state.unit ? DELIVERY : 0)) + '</button>' +
-        '<span class="opt-out">Checkout without premium delivery &amp; protection</span>' +
-        '<div class="zone" style="margin-top:16px"><span class="pin">11</span><div class="consent" style="margin:0">One or more of the items in your cart is a deferred, subscription, or recurring purchase. By continuing, I agree to the <u>cancellation policy</u> and authorize you to charge my payment method at the prices, frequency and dates listed on this page until my order is fulfilled or I cancel, if permitted.</div></div>' +
-      '</div>';
-    host.innerHTML = '<div>' + rows + '</div>' + sum;
-  }
-
   function renderState() {
     var s = !state.unit ? 'Cart is empty' :
       state.filter ? 'Cart: <b>unit</b> + <b>free filter</b> (' + plan().name.toLowerCase() + ')' :
@@ -748,7 +620,6 @@
   function render() {
     renderFF();
     $$('[data-drawer]').forEach(renderDrawer);
-    renderCartPage($('[data-cartpage]'));
     renderState();
   }
 
@@ -779,13 +650,20 @@
       return;
     }
     var rem = t.getAttribute('data-remove');
-    if (rem === 'filter') { state.filter = false; render(); toast('Free filter removed. It will not be re-added.'); return; }
+    if (rem === 'filter') { state.filter = false; render(); toast('Free filter removed. You can add it back from the cart.'); return; }
     if (rem === 'unit') { state.unit = false; state.filter = false; state.lastRemovedUnit = true; render(); toast('Unit removed. The free filter was removed with it.'); return; }
     var act = t.getAttribute('data-act');
     if (act === 'reset') { state.unit = true; state.filter = true; state.checked = true; state.lastRemovedUnit = false; render(); }
     if (act === 'no-filter') { state.unit = true; state.filter = false; state.lastRemovedUnit = false; render(); }
+    if (act === 'readd') { state.filter = true; render(); toast('Free filter added back (' + plan().name.toLowerCase() + ')'); }
   });
   document.addEventListener('keydown', function (e) {
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.getAttribute && e.target.getAttribute('data-act') === 'readd') {
+      e.preventDefault();
+      state.filter = true;
+      render();
+      return;
+    }
     if ((e.key === ' ' || e.key === 'Enter') && e.target.hasAttribute && e.target.hasAttribute('data-toggle')) {
       e.preventDefault();
       state.checked = !state.checked;

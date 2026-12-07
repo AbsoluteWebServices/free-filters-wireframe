@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free First Filter Wireframe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --main: #333232;
+    --text: #3a3a3a;
+    --orange: #d84020;
+    --orange-hover: #ac3319;
+    --orange-soft: #FFF2EF;
+    --cyan: #00afba;
+    --cyan-soft: #E6F2F3;
+    --navy: #0B2948;
+    --light-blue: #2d3a4d;
+    --grey: #626B7A;
+    --grey-60: #818994;
+    --border: #c6c9cd;
+    --line: #E3E3E3;
+    --lighter-grey: #f8f8f8;
+    --light-grey: #F4F4F4;
+    --note: #7c3aed;
+    --note-soft: #f5f3ff;
+    --note-line: #c4b5fd;
+    --page: #eceef1;
+    --f-primary: 'Oswald', sans-serif;
+    --f-secondary: 'Inter', sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--page);
+    color: var(--text);
+    font-family: var(--f-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; cursor: pointer; }
+  select { font: inherit; }
+
+  /* ---------- document chrome ---------- */
+  .doc { max-width: 1480px; margin: 0 auto; padding: 32px 24px 80px; }
+  .doc-head {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 6px;
+    padding: 28px 32px;
+    display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between;
+  }
+  .doc-head h1 { font-family: var(--f-primary); font-weight: 500; font-size: 32px; line-height: 1.15; letter-spacing: .5px; text-transform: uppercase; margin: 0 0 6px; }
+  .doc-head p { margin: 0; color: #b9c6d6; font-size: 14px; max-width: 720px; }
+  .doc-head .logo-chip { background: #fff; border-radius: 6px; padding: 10px 16px; width: 200px; flex: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font-size: 12px; color: #dce4ee; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend i { display: inline-block; width: 22px; height: 12px; border: 1.5px dashed var(--note-line); border-radius: 2px; }
+  .legend b { display: inline-flex; width: 18px; height: 18px; border-radius: 50%; background: var(--note); color: #fff; font-size: 10px; align-items: center; justify-content: center; font-style: normal; }
+
+  .section { margin-top: 48px; }
+  .section:first-child { margin-top: 0; }
+  .section-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
+  .section-num { font-family: var(--f-primary); font-size: 14px; color: var(--note); letter-spacing: 1px; }
+  .section-head h2 { font-family: var(--f-primary); font-weight: 500; font-size: 26px; text-transform: uppercase; letter-spacing: .5px; color: var(--main); margin: 0; }
+  .section-head p { margin: 0; color: var(--grey); font-size: 14px; flex-basis: 100%; }
+
+  .frames { display: flex; gap: 28px; align-items: flex-start; }
+  .frames > .desk { flex: 1; min-width: 0; }
+  .frames > .mob { flex: none; }
+  .frame-cap { font-family: var(--f-secondary); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin: 0 0 8px 2px; }
+
+  .browser { background: #fff; border-radius: 8px; box-shadow: 0 10px 30px rgba(11,41,72,.10); overflow: hidden; }
+  .browser-bar { height: 34px; background: #f1f2f4; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid var(--line); }
+  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: #d5d8dd; display: block; }
+  .browser-bar span { margin-left: 14px; background: #fff; border-radius: 4px; padding: 3px 12px; font-size: 11px; color: var(--grey); flex: 1; max-width: 420px; }
+
+  .phone { width: 375px; background: #0f1720; border-radius: 46px; padding: 12px; box-shadow: 0 14px 34px rgba(11,41,72,.18); }
+  .phone-screen { background: #fff; border-radius: 36px; overflow: hidden; height: 780px; display: flex; flex-direction: column; position: relative; }
+  .phone-status { height: 40px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 26px 0 30px; font-weight: 600; font-size: 14px; color: #111; }
+  .phone-status small { letter-spacing: 2px; font-size: 11px; }
+  .phone-body { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; }
+
+  /* annotation zones */
+  .zone { position: relative; outline: 1.5px dashed var(--note-line); outline-offset: 6px; border-radius: 2px; }
+  .pin {
+    position: absolute; z-index: 5; top: -16px; left: -16px;
+    width: 22px; height: 22px; border-radius: 50%; background: var(--note); color: #fff;
+    font: 700 11px/22px var(--f-secondary); text-align: center; box-shadow: 0 0 0 3px #fff;
+  }
+  .pin.r { left: auto; right: -16px; }
+
+  .notes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 22px; }
+  .note { background: #fff; border-left: 3px solid var(--note); border-radius: 4px; padding: 12px 14px 12px 44px; position: relative; font-size: 13px; color: var(--light-blue); }
+  .note b.n { position: absolute; left: 12px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--note); color: #fff; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+  .note strong { display: block; color: var(--main); font-weight: 600; margin-bottom: 2px; }
+
+  /* ---------- overview flow ---------- */
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch; }
+  .flow-card { background: #fff; border-radius: 6px; padding: 22px; border-top: 4px solid var(--cyan); }
+  .flow-card .step { font-family: var(--f-primary); color: var(--cyan); font-size: 14px; letter-spacing: 1px; }
+  .flow-card h3 { font-family: var(--f-primary); font-weight: 500; font-size: 20px; text-transform: uppercase; color: var(--main); margin: 4px 0 8px; }
+  .flow-card p { margin: 0; color: var(--grey); font-size: 14px; }
+  .flow-arrow { display: flex; align-items: center; color: var(--cyan); font-size: 26px; }
+
+  /* ---------- site chrome (inside frames) ---------- */
+  .site { font-family: var(--f-secondary); color: var(--text); background: #fff; position: relative; }
+  .promo-bar { background: var(--cyan); color: #fff; display: flex; gap: 18px; justify-content: space-between; padding: 8px 28px; font-size: 13px; font-weight: 500; }
+  .promo-bar span + span:not(.end)::before { content: '|'; margin-right: 18px; opacity: .6; }
+  .s-header { display: flex; align-items: center; gap: 28px; padding: 16px 28px; border-bottom: 1px solid var(--border); }
+  .s-logo { width: 190px; flex: none; }
+  .s-search { flex: 1; border: 1px solid var(--grey-60); border-radius: 3px; padding: 9px 14px; color: #9aa1ab; font-size: 14px; }
+  .s-cart { background: var(--navy); color: #fff; font-weight: 600; font-size: 13px; padding: 9px 16px; border-radius: 2px; white-space: nowrap; }
+  .s-crumbs { padding: 14px 28px 0; font-size: 12px; color: var(--light-blue); }
+
+  /* PDP */
+  .pdp { display: grid; grid-template-columns: 46% 1fr; gap: 26px; padding: 16px 28px 30px; }
+  .gallery-main { border: 1px solid var(--line); border-radius: 2px; padding: 10px; }
+  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
+  .thumbs img { border: 1px solid var(--line); aspect-ratio: 1; object-fit: contain; padding: 4px; }
+  .thumbs img:first-child { border-color: var(--main); }
+  .pdp-info { display: flex; flex-direction: column; gap: 10px; }
+  .panel { background: var(--lighter-grey); border-radius: 4px; padding: 22px 26px; }
+  .pdp-title { font-family: var(--f-primary); font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: .6px; text-transform: uppercase; color: var(--text); margin: 0 0 12px; }
+  .meta { font-size: 13px; line-height: 1.7; color: var(--light-blue); }
+  .meta b { color: var(--main); }
+  .price-row { display: flex; align-items: baseline; gap: 10px; }
+  .price { font-family: var(--f-primary); font-size: 34px; line-height: 1; color: var(--main); }
+  .price-old { font-family: var(--f-primary); font-size: 28px; color: #a5a9b0; text-decoration: line-through; }
+  .chips { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .chip { font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 2px; color: #fff; }
+  .chip.cyan { background: var(--cyan); }
+  .chip.dark { background: var(--main); }
+  .acc-head { font-family: var(--f-primary); font-size: 19px; text-transform: uppercase; color: var(--main); display: flex; justify-content: space-between; align-items: center; }
+  .acc-head small { font-family: var(--f-secondary); font-size: 12px; color: var(--grey); text-transform: none; margin-left: 8px; }
+  .atc-row { display: flex; gap: 14px; }
+  .qty { display: flex; align-items: center; border: 1px solid var(--light-blue); border-radius: 2px; background: #fff; }
+  .qty span { width: 38px; text-align: center; font-size: 15px; color: var(--main); }
+  .qty i { width: 34px; text-align: center; font-style: normal; color: var(--grey); font-size: 18px; }
+  .atc { flex: 1; background: var(--orange); color: #fff; border: 0; border-radius: 4px; font-family: var(--f-primary); font-size: 16px; text-transform: uppercase; padding: 13px 18px; letter-spacing: .3px; transition: background .2s; }
+  .atc:hover { background: var(--orange-hover); }
+
+  /* ---------- free filter block (approved mockup) ---------- */
+  .ff { background: #fff; border: 2px solid var(--cyan); border-radius: 6px; padding: 16px 18px; color: #1d2a3a; transition: border-color .2s, background .2s; }
+  .ff-head { display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+  .ff-cb { width: 22px; height: 22px; border-radius: 4px; background: var(--cyan); border: 2px solid var(--cyan); display: flex; align-items: center; justify-content: center; flex: none; transition: background .2s, border-color .2s; }
+  .ff-cb svg { width: 14px; height: 14px; transition: opacity .15s; }
+  .ff-title { font-family: var(--f-primary); text-transform: uppercase; font-size: 18px; letter-spacing: .3px; color: var(--navy); }
+  .ff-collapse { overflow: hidden; max-height: 420px; opacity: 1; transition: max-height .3s ease, opacity .25s; }
+  .ff-body { display: flex; gap: 14px; align-items: center; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #cfd8e0; }
+  .ff-img { width: 72px; height: 72px; object-fit: contain; border: 1px solid #e3e8ec; border-radius: 4px; background: #fff; flex: none; }
+  .ff-name { font-size: 14px; line-height: 1.35; font-weight: 600; }
+  .ff-price { margin-top: 4px; font-family: var(--f-secondary); font-weight: 500; font-size: 18px; color: var(--orange); }
+  .ff-lbl { display: block; font-size: 12px; text-transform: uppercase; color: #5b6b7a; margin: 14px 0 6px; letter-spacing: .4px; }
+  .sel {
+    width: 100%; border: 1px solid #b9c4ce; border-radius: 4px; padding: 11px 40px 11px 12px; font-size: 14px; background-color: #fff; color: #1d2a3a;
+    appearance: none; -webkit-appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'%3E%3Cpath d='M1 1.5l6 6 6-6' stroke='%2300afba' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; background-size: 14px 9px;
+  }
+  .ff-note { font-size: 12px; color: #5b6b7a; margin-top: 10px; line-height: 1.45; }
+  .ff-off-hint { display: none; font-size: 13px; color: #5b6b7a; margin-top: 8px; padding-left: 34px; }
+  .ff-off-hint b { color: var(--cyan); }
+  .ff.off { border: 2px dashed #b9c4ce; background: #fafbfc; }
+  .ff.off .ff-cb { background: #fff; border-color: #9aa7b3; }
+  .ff.off .ff-cb svg { opacity: 0; }
+  .ff.off .ff-title { color: #5b6b7a; }
+  .ff.off .ff-collapse { max-height: 0; opacity: 0; }
+  .ff.off .ff-off-hint { display: block; }
+
+  /* ---------- side cart ---------- */
+  .drawer-wrap { display: flex; background: rgba(45,58,77,.55); border-radius: 0 0 8px 8px; min-height: 760px; }
+  .drawer-wrap .dim { flex: 1; padding: 22px; color: rgba(255,255,255,.75); font-size: 12px; }
+  .drawer { width: 520px; max-width: 100%; background: #fff; display: flex; flex-direction: column; }
+  .drawer.mobile { width: 100%; min-height: 100%; }
+  .d-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+  .d-head h3 { font-family: var(--f-primary); font-weight: 400; font-size: 22px; text-transform: uppercase; margin: 0; color: var(--main); }
+  .d-count { width: 20px; height: 20px; border-radius: 50%; background: var(--main); color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+  .d-head a { font-size: 12px; color: var(--main); text-decoration: underline; }
+  .d-head .x { margin-left: auto; font-size: 22px; color: var(--main); line-height: 1; }
+  .d-body { flex: 1; }
+  .item { display: flex; gap: 14px; padding: 16px 18px; }
+  .item-img { width: 110px; height: 110px; object-fit: contain; flex: none; }
+  .chev-wrap { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; color: var(--main); }
+  .chev { width: 14px; height: 9px; display: block; }
+  .item-title { font-weight: 600; font-size: 14px; line-height: 1.3; color: var(--main); }
+  .item-meta { font-size: 12px; color: var(--light-blue); margin-top: 4px; line-height: 1.6; }
+  .item-price { display: flex; align-items: baseline; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .item-price .p { font-family: var(--f-secondary); font-weight: 500; font-size: 18px; color: var(--main); }
+  .item-price .o { font-size: 14px; color: #a5a9b0; text-decoration: line-through; }
+  .item-price .q { font-size: 12px; color: var(--grey); }
+  .remove { margin-left: auto; font-family: var(--f-primary); font-size: 12px; color: var(--orange); text-decoration: underline; background: none; border: 0; padding: 0; text-transform: uppercase; }
+  .child {
+    margin: 0 18px 14px 32px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start;
+    background: var(--cyan-soft); border-left: 3px solid var(--cyan); border-radius: 0 4px 4px 0; position: relative;
+  }
+  .child::before { content: ''; position: absolute; left: -17px; top: -10px; width: 14px; height: 30px; border-left: 1.5px solid #9fb3c4; border-bottom: 1.5px solid #9fb3c4; border-bottom-left-radius: 6px; }
+  .child img { width: 56px; height: 56px; object-fit: contain; background: #fff; border: 1px solid #d6e3e6; border-radius: 4px; flex: none; }
+  .child .c-main { flex: 1; min-width: 0; }
+  .badge { display: inline-block; font-family: var(--f-primary); font-size: 11px; letter-spacing: .5px; text-transform: uppercase; background: var(--cyan); color: #fff; padding: 2px 8px; border-radius: 2px; margin-bottom: 4px; }
+  .child .c-title { font-size: 13px; font-weight: 600; color: var(--main); line-height: 1.3; }
+  .child .c-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .child .c-row .sel { padding: 7px 34px 7px 10px; font-size: 12px; background-position: right 10px center; flex: 1; min-width: 0; }
+  .child .c-price { font-weight: 500; font-size: 16px; color: var(--orange); white-space: nowrap; }
+  .child .c-terms { font-size: 11px; color: var(--grey); margin-top: 6px; }
+  .c-freq { flex: 1; min-width: 0; font-size: 12px; font-weight: 600; color: var(--light-blue); }
+  .c-freq span { color: var(--cyan); }
+  .pin.inline { position: static; display: inline-block; margin-left: 8px; box-shadow: none; vertical-align: middle; }
+  .warranty { margin: 0 18px 16px; border: 1px dashed var(--border); padding: 12px 14px; }
+  .warranty h4 { font-family: var(--f-primary); font-weight: 400; font-size: 14px; text-transform: uppercase; margin: 0 0 10px; color: var(--main); }
+  .w-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .w-opts div { border: 1px solid var(--main); text-align: center; font-size: 11px; padding: 6px 2px; line-height: 1.3; }
+  .w-opts b { display: block; font-size: 12px; }
+  .d-foot { border-top: 1px solid var(--line); padding: 16px 18px 18px; }
+  .sub-row { display: flex; justify-content: space-between; align-items: baseline; }
+  .sub-row h4 { font-family: var(--f-primary); font-weight: 400; font-size: 20px; text-transform: uppercase; margin: 0; color: var(--main); }
+  .sub-row span { font-weight: 500; font-size: 16px; color: var(--main); }
+  .d-foot small { display: block; color: var(--grey); font-size: 12px; margin: 2px 0 10px; }
+  .prem { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); padding: 10px 12px; }
+  .prem-ic { width: 44px; height: 44px; background: var(--cyan); border-radius: 2px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .prem h5 { margin: 0; font-size: 13px; font-weight: 600; color: var(--main); }
+  .prem p { margin: 0; font-size: 11px; color: var(--grey); line-height: 1.35; }
+  .prem .pp { margin-left: auto; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .checkout { display: block; width: 100%; margin-top: 10px; background: var(--orange); color: #fff; border: 0; border-radius: 2px; font-family: var(--f-primary); font-size: 16px; text-transform: uppercase; padding: 12px; }
+  .opt-out { display: block; text-align: center; font-size: 12px; font-weight: 600; color: var(--main); text-decoration: underline; margin-top: 8px; }
+  .empty { padding: 50px 24px; text-align: center; color: var(--grey); }
+  .empty h4 { font-family: var(--f-primary); font-weight: 400; font-size: 22px; text-transform: uppercase; color: var(--main); margin: 0 0 6px; }
+  .empty button { margin-top: 14px; background: var(--navy); color: #fff; border: 0; border-radius: 2px; padding: 9px 16px; font-size: 13px; }
+
+  /* toolbar */
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .tb-btn { background: #fff; border: 1px solid var(--border); border-radius: 4px; padding: 7px 12px; font-size: 12px; font-weight: 600; color: var(--light-blue); }
+  .tb-btn:hover { border-color: var(--note); color: var(--note); }
+  .tb-state { font-size: 12px; color: var(--grey); margin-left: auto; }
+  .tb-state b { color: var(--main); }
+
+  /* ---------- cart page ---------- */
+  .cartpage { display: grid; grid-template-columns: 1fr 360px; gap: 28px; padding: 22px 28px 30px; }
+  .ct-head { display: grid; grid-template-columns: 1fr 90px 110px 90px; font-size: 12px; text-transform: uppercase; color: var(--light-blue); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .ct-head span:not(:first-child) { text-align: right; }
+  .ct-row { display: grid; grid-template-columns: 1fr 90px 110px 90px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+  .ct-row > .num { text-align: right; font-family: var(--f-primary); font-size: 17px; color: var(--main); }
+  .ct-prod { display: flex; gap: 14px; }
+  .ct-prod img { width: 96px; flex: none; }
+  .ct-title { font-size: 14px; color: var(--main); line-height: 1.4; }
+  .checks { font-family: var(--f-primary); font-size: 11px; color: var(--orange); margin-top: 6px; }
+  .ct-qty { justify-self: end; display: flex; border: 1px solid var(--main); border-radius: 3px; }
+  .ct-qty i, .ct-qty span { width: 28px; text-align: center; font-style: normal; padding: 4px 0; }
+  .ct-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 90px 110px 90px; align-items: start; margin: 14px 0 4px 34px; padding: 4px 0 4px 14px; background: none; border-left: 3px solid var(--cyan); border-radius: 0 4px 4px 0; }
+  .ct-child .ct-title { font-size: 13px; }
+  .ct-child .badge { font-size: 10px; padding: 1px 6px; margin-bottom: 2px; }
+  .ct-child .ct-prod img { width: 48px; height: 48px; object-fit: contain; background: #fff; border: 1px solid #d6e3e6; border-radius: 4px; }
+  .ct-child .num { text-align: right; font-family: var(--f-primary); font-size: 15px; padding-right: 0; }
+  .ct-child .num.free { color: var(--orange); }
+  .sum { border: 1px solid var(--main); padding: 16px 16px 18px; align-self: start; }
+  .sum .r { display: flex; justify-content: space-between; font-size: 14px; color: var(--main); margin-bottom: 6px; }
+  .sum .total { display: flex; justify-content: space-between; font-family: var(--f-primary); font-size: 28px; color: var(--main); border-top: 1px solid var(--line); margin-top: 8px; padding-top: 8px; }
+  .consent { font-size: 11px; color: var(--light-blue); line-height: 1.6; margin-top: 12px; }
+  .consent u { text-decoration: underline; }
+
+  /* mobile pdp */
+  .m-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  .m-header .s-logo { width: 130px; }
+  .burger { width: 22px; height: 14px; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); position: relative; }
+  .burger::after { content: ''; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid var(--navy); }
+  .m-cart { width: 30px; height: 30px; background: var(--navy); color: #fff; border-radius: 2px; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .m-pdp { padding: 12px 16px 24px; display: flex; flex-direction: column; gap: 10px; }
+  .m-pdp > img { max-height: 210px; object-fit: contain; }
+  .phone .pin { left: -4px; top: -12px; }
+  .phone .pin.r { left: auto; right: -4px; }
+  .phone .zone { outline-offset: 3px; }
+  .drawer .pin { left: -6px; top: -12px; }
+  .drawer .pin.r { left: auto; right: -6px; }
+  .drawer.mobile .item-img { width: 76px; height: 76px; }
+  .m-pdp .pdp-title { font-size: 19px; }
+  .m-pdp .panel { padding: 16px; }
+  .m-pdp .price { font-size: 28px; }
+  .m-pdp .price-old { font-size: 22px; }
+  .m-sticky { position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--line); padding: 10px 16px 18px; display: flex; gap: 10px; z-index: 3; }
+  .m-sticky .atc { padding: 11px 10px; font-size: 15px; }
+
+  /* toast */
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 30px); opacity: 0; background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 6px; font-size: 13px; transition: .3s; z-index: 50; box-shadow: 0 10px 24px rgba(0,0,0,.2); pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- rules / examples / test ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .card { background: #fff; border-radius: 6px; padding: 18px 20px; }
+  .card h3 { font-family: var(--f-primary); font-weight: 500; font-size: 17px; text-transform: uppercase; color: var(--main); margin: 0 0 6px; letter-spacing: .3px; }
+  .card p { margin: 0; color: var(--light-blue); font-size: 14px; }
+  .card .tag { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--cyan); margin-bottom: 6px; }
+  .card .res { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--main); }
+  .card .res b { color: var(--orange); font-weight: 600; }
+  .card.ex { border-top: 4px solid var(--navy); }
+  .card.ex .take { margin-top: 10px; font-size: 13px; color: var(--main); background: var(--lighter-grey); padding: 8px 10px; border-radius: 4px; }
+  .card.ex .take b { color: var(--cyan); }
+
+  .ab { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .ab-col { background: #fff; border-radius: 6px; padding: 20px; }
+  .ab-col h3 { font-family: var(--f-primary); font-weight: 500; font-size: 20px; text-transform: uppercase; margin: 0 0 4px; color: var(--main); }
+  .ab-col .split { font-family: var(--f-primary); font-size: 34px; color: var(--cyan); line-height: 1.1; }
+  .ab-col p { margin: 6px 0 0; color: var(--light-blue); }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .metric { background: #fff; border-radius: 6px; padding: 18px 20px; }
+  .metric .k { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+  .metric h4 { font-family: var(--f-primary); font-weight: 500; font-size: 18px; text-transform: uppercase; margin: 6px 0 6px; color: var(--main); }
+  .metric ul { margin: 0; padding-left: 18px; color: var(--light-blue); font-size: 13px; }
+  .metric li + li { margin-top: 4px; }
+
+  .questions { background: #fff; border-radius: 6px; padding: 8px 22px; }
+  .q { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .q:last-child { border-bottom: 0; }
+  .q b { font-family: var(--f-primary); font-size: 20px; color: var(--orange); width: 26px; flex: none; line-height: 1.2; }
+  .q strong { display: block; color: var(--main); font-weight: 600; }
+  .q span { color: var(--light-blue); font-size: 13px; }
+
+  .foot { margin-top: 40px; text-align: center; font-size: 12px; color: var(--grey); }
+
+  @media (max-width: 1180px) {
+    .frames { flex-direction: column; align-items: center; }
+    .frames > .desk { width: 100%; }
+    .flow { grid-template-columns: 1fr; }
+    .flow-arrow { justify-content: center; transform: rotate(90deg); }
+    .metrics { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .doc { padding: 16px 12px 60px; }
+    .pdp, .cartpage { grid-template-columns: 1fr; }
+    .ab { grid-template-columns: 1fr; }
+    .drawer-wrap .dim { display: none; }
+    .promo-bar span:nth-child(n+2), .s-search { display: none; }
+    .ct-head { display: none; }
+    .ct-row, .ct-child { grid-template-columns: 1fr auto; row-gap: 8px; }
+    .ct-row > .num:nth-of-type(1), .ct-child > .num:nth-of-type(1) { display: none; }
+  }
+  @media (max-width: 420px) {
+    .phone { width: 100%; padding: 8px; border-radius: 34px; }
+    .phone-screen { border-radius: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<template id="logo-svg">
+  <svg viewBox="0 0 284 68" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto" aria-label="Heat &amp; Cool"><path d="M143.0566,3.4629c-5.067,8.251 -17.147,26.183 -19.409,40.383c-2.004,12.601 7.002,22.836 19.409,22.836c12.422,0 21.375,-10.323 19.34,-22.981c-2.293,-14.236 -14.205,-31.987 -19.34,-40.238z" fill="#00adb8"/><path d="M124.0889,-0.3169c0.758,2.232 2.572,8.337 0.414,13.627c-2.162,5.304 -6.508,10.548 -9.916,16.216c-3.137,5.223 -5.402,10.884 -6.121,15.394c-2.018,12.683 7.045,22.976 19.531,22.976c12.5,0 20.581,-10.267 19.466,-23.123c-1.273,-14.647 -16.288,-38.974 -23.374,-45.09z" fill="#d54029"/><path d="M12.7881,34.8481h3.109v19.75h-3.109v-6.622h-9.469v6.622h-3.107v-19.75h3.107v10.371h9.469z" fill="#0b2948"/><path d="M31.2275,34.8481h12.576v2.759h-9.467v6.705h8.395v2.7h-8.395v4.828h9.874v2.758h-12.983z" fill="#0b2948"/><path d="M60.4718,54.5976h-3.138l8.656,-20.156h0.174l8.687,20.156h-3.285l-1.619,-3.978h-7.837zM63.2708,47.8596h5.513c0.028,0 -2.734,-6.592 -2.734,-6.592z" fill="#0b2948"/><path d="M90.4443,37.6074h-5.869v-2.759h14.84v2.759h-5.864v16.99h-3.107z" fill="#0b2948"/><path d="M172.3281,44.7227c0,-5.836 4.441,-10.137 10.074,-10.137c3.662,0 6.188,1.424 7.903,3.834l-2.383,1.684c-1.307,-1.77 -2.994,-2.703 -5.604,-2.703c-3.922,0 -6.767,3.14 -6.767,7.322c0,4.271 2.902,7.318 6.882,7.318c2.557,0 4.444,-0.957 5.924,-2.873l2.412,1.655c-2.033,2.699 -4.617,4.037 -8.451,4.037c-5.636,0 -9.99,-4.299 -9.99,-10.137z" fill="#0b2948"/><path d="M213.5935,34.5857c5.664,0 10.194,4.301 10.194,10.137c0,5.838 -4.53,10.137 -10.194,10.137c-5.66,0 -10.193,-4.299 -10.193,-10.137c0,-5.836 4.533,-10.137 10.193,-10.137zM213.5935,37.4007c-4.095,0 -6.97,3.14 -6.97,7.322c0,4.182 2.875,7.318 6.97,7.318c4.096,0 6.971,-3.136 6.971,-7.318c0,-4.182 -2.875,-7.322 -6.971,-7.322z" fill="#0b2948"/><path d="M247.3962,34.5857c5.666,0 10.198,4.301 10.198,10.137c0,5.838 -4.532,10.137 -10.198,10.137c-5.664,0 -10.193,-4.299 -10.193,-10.137c0,-5.836 4.529,-10.137 10.193,-10.137zM247.3962,37.4007c-4.095,0 -6.967,3.14 -6.967,7.322c0,4.182 2.872,7.318 6.967,7.318c4.098,0 6.971,-3.136 6.971,-7.318c0,-4.182 -2.873,-7.322 -6.971,-7.322z" fill="#0b2948"/><path d="M271.9648,34.8481h3.109v16.992h8.713v2.758h-11.822z" fill="#0b2948"/><path d="M135.5344,46.635c-0.483,1.566 -1.055,2.949 -1.807,4.094c1.084,0.994 2.891,2.527 3.039,2.648l-1.535,1.717l-2.978,-2.619c-1.657,1.625 -3.793,2.527 -6.202,2.527c-4.244,0 -6.412,-2.258 -6.412,-5.057c0,-2.406 1.596,-4.154 4.033,-5.478c-1.714,-1.897 -1.984,-3.039 -1.984,-4.334c0,-2.139 1.775,-4.608 5.025,-4.608c2.831,0 4.817,1.688 4.817,4.184c0,2.17 -1.445,3.674 -4.213,5.15c0.42,0.422 0.871,0.873 1.443,1.383c0,0 2.229,2.018 3.313,3.041c0.541,-0.81 0.963,-1.744 1.293,-2.709h-1.656v-2.138h5.57v2.199zM127.1654,47.838c-0.813,-0.723 -1.504,-1.383 -2.076,-1.957c-1.747,1.025 -2.77,2.258 -2.77,3.916c0,1.443 1.295,2.978 3.732,2.978c1.807,0 3.282,-0.662 4.518,-1.777c-1.117,-1.053 -3.404,-3.16 -3.404,-3.16zM128.8814,39.709c0,-1.141 -0.843,-2.074 -2.168,-2.074c-1.445,0 -2.378,1.232 -2.378,2.556c0,0.784 0.212,1.688 1.566,3.311c2.078,-1.172 2.98,-2.195 2.98,-3.793z" fill="#fff"/></svg>
+</template>
+
+<div class="doc">
+
+
+  <!-- ===== 01 FLOW ===== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>How it works</h2>
+    </div>
+    <div class="flow">
+      <div class="flow-card">
+        <div class="step">STEP 1</div>
+        <h3>Product page</h3>
+        <p>"Get your first filter free" is pre-selected above Add to cart. The customer picks a replacement frequency or unchecks it.</p>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-card">
+        <div class="step">STEP 2</div>
+        <h3>Cart</h3>
+        <p>The filter is its own line item at $0.00, attached to the unit, with the chosen frequency shown on the line. It can be removed right in the cart.</p>
+      </div>
+      <div class="flow-arrow">&rarr;</div>
+      <div class="flow-card">
+        <div class="step">STEP 3</div>
+        <h3>Subscription</h3>
+        <p>The first filter ships free with the unit. Next filters ship every 60, 90 or 180 days at the regular subscription price ($40.50), managed in Recharge: skip, change or cancel anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 02 PDP ===== -->
+  <section class="section" id="pdp">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Product page</h2>
+      <p>New block sits directly above Add to cart, so it is seen at the moment of purchase. Everything else on the page stays as it is today.</p>
+    </div>
+
+    <div class="frames">
+      <div class="desk">
+        <p class="frame-cap">Desktop</p>
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span>heatandcool.com/products/klimaire-18-000-btu-2-zone...</span></div>
+          <div class="site">
+            <div class="promo-bar"><span>Free Shipping</span><span>90-Day Returns</span><span>Give $50, Get $50</span><span class="end" style="margin-left:auto">Live chat</span></div>
+            <div class="s-header">
+              <div class="s-logo" data-logo></div>
+              <div class="s-search">What can we help you find?</div>
+              <div class="s-cart" data-cart-count>Cart 0</div>
+            </div>
+            <div class="s-crumbs">Home &raquo; Klimaire DIY 18,000 BTU 2-Zone Regular Heat Wall Mounted Mini Split Heat Pump | 24 SEER2 | 12k + 12k | R454B</div>
+            <div class="pdp">
+              <div>
+                <div class="gallery-main"><img data-img="unit" alt="Klimaire 18K 2-Zone mini split"></div>
+                <div class="thumbs">
+                  <img data-img="unit" alt="">
+                  <img data-img="unit2" alt="">
+                  <img data-img="unit3" alt="">
+                  <img data-img="unit4" alt="">
+                </div>
+              </div>
+              <div class="pdp-info">
+                <div class="panel">
+                  <h3 class="pdp-title">Klimaire DIY 18,000 BTU 2-Zone Regular Heat Wall Mounted Mini Split Heat Pump | 24 SEER2 | 12K + 12K | R454B</h3>
+                  <div class="meta"><b>SKU:</b> KMPS2W1152<br><b>BRAND:</b> Klimaire<br><b>MODEL NUMBER:</b> KMIP218-H225-4 + 2xKIWP12H2-41T</div>
+                </div>
+                <div class="panel">
+                  <div class="price-row"><span class="price">$2,229.00</span><span class="price-old">$2,997.00</span></div>
+                  <div class="chips"><span class="chip cyan">In stock</span><span class="chip dark">Seen A Lower Price, We'll Beat it</span></div>
+                </div>
+                <div class="panel"><div class="acc-head"><span>Required accessories<small>* Optional</small></span><span class="chev-wrap"><svg class="chev" viewBox="0 0 14 9" fill="none"><path d="M1 1.5l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+                <div class="panel"><div class="acc-head"><span>Filters</span><span class="chev-wrap"><svg class="chev" viewBox="0 0 14 9" fill="none"><path d="M1 1.5l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+                <div class="panel"><div class="acc-head" style="font-size:16px"><span>Add in-home parts &amp; labor extended warranty from</span></div><div class="w-opts" style="margin-top:12px"><div>2 Years<b>$149.00</b></div><div>4 Years<b>$179.00</b></div><div>5 Years<b>$279.00</b></div><div>10 Years<b>$699.00</b></div></div></div>
+                <div class="panel">
+                  <div class="zone" style="margin-bottom:18px">
+                    <span class="pin">1</span><span class="pin r">2</span>
+                    <div data-ff="desk"></div>
+                  </div>
+                  <div class="atc-row zone">
+                    <span class="pin">3</span>
+                    <div class="qty"><i>&minus;</i><span>1</span><i>+</i></div>
+                    <button class="atc" data-atc>Add to cart &nbsp;&mdash;&nbsp; $2,229.00</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mob">
+        <p class="frame-cap">Mobile</p>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><small>&#9679;&#9679;&#9679; &#9633;</small></div>
+            <div class="phone-body">
+              <div class="site">
+                <div class="m-header"><div class="burger"></div><div class="s-logo" data-logo></div><div class="m-cart" data-cart-count-m>0</div></div>
+                <div class="m-pdp">
+                  <img data-img="unit" alt="Klimaire 18K 2-Zone mini split">
+                  <h3 class="pdp-title">Klimaire DIY 18,000 BTU 2-Zone Regular Heat Wall Mounted Mini Split Heat Pump | 24 SEER2 | 12K + 12K</h3>
+                  <div class="panel">
+                    <div class="price-row"><span class="price">$2,229.00</span><span class="price-old">$2,997.00</span></div>
+                    <div class="chips"><span class="chip cyan">In stock</span></div>
+                  </div>
+                  <div class="panel"><div class="acc-head"><span>Required accessories</span><span class="chev-wrap"><svg class="chev" viewBox="0 0 14 9" fill="none"><path d="M1 1.5l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+                  <div class="panel"><div class="acc-head"><span>Filters</span><span class="chev-wrap"><svg class="chev" viewBox="0 0 14 9" fill="none"><path d="M1 1.5l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+                  <div class="panel"><div class="acc-head" style="font-size:15px"><span>Add in-home parts &amp; labor extended warranty from</span></div><div class="w-opts" style="margin-top:12px"><div>2 Years<b>$149.00</b></div><div>4 Years<b>$179.00</b></div><div>5 Years<b>$279.00</b></div><div>10 Years<b>$699.00</b></div></div></div>
+                  <div class="zone" style="margin:8px 0">
+                    <span class="pin">1</span>
+                    <div data-ff="mob"></div>
+                  </div>
+                </div>
+                <div class="m-sticky zone">
+                  <span class="pin">4</span>
+                  <div class="qty"><i>&minus;</i><span>1</span><i>+</i></div>
+                  <button class="atc" data-atc>Add to cart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note"><b class="n">1</b><strong>Checked by default</strong>Click the title row to toggle. Unchecked, the block collapses to one line and only the unit is added to the cart.</div>
+      <div class="note"><b class="n">2</b><strong>Frequency from Recharge</strong>The three existing Recharge plans (60 / 90 / 180 days, framed by household type). The next-delivery price is shown right in the option, so there are no surprises later.</div>
+      <div class="note"><b class="n">3</b><strong>One click adds both</strong>Add to cart adds the unit and the free filter together. Try it: the cart sections below update.</div>
+      <div class="note"><b class="n">4</b><strong>Mobile</strong>Same block above the fold area of the buy box; Add to cart stays sticky at the bottom as today.</div>
+    </div>
+  </section>
+
+  <!-- ===== 03 SIDE CART ===== -->
+  <section class="section" id="sidecart">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Side cart</h2>
+      <p>The free filter is shown attached to the unit it came with, together with the chosen frequency. It can be removed in one click.</p>
+    </div>
+
+    <div class="toolbar">
+      <button class="tb-btn" data-act="reset">&#8635; Reset cart (unit + free filter)</button>
+      <button class="tb-btn" data-act="no-filter">Cart without the filter</button>
+      <span class="tb-state" data-state></span>
+    </div>
+
+    <div class="frames">
+      <div class="desk">
+        <p class="frame-cap">Desktop</p>
+        <div class="browser">
+          <div class="browser-bar"><i></i><i></i><i></i><span>heatandcool.com</span></div>
+          <div class="drawer-wrap">
+            <div class="dim">Product page (dimmed)</div>
+            <div class="drawer" data-drawer="desk"></div>
+          </div>
+        </div>
+      </div>
+      <div class="mob">
+        <p class="frame-cap">Mobile</p>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-status"><span>9:41</span><small>&#9679;&#9679;&#9679; &#9633;</small></div>
+            <div class="phone-body"><div class="site"><div class="drawer mobile" data-drawer="mob"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="note"><b class="n">5</b><strong>Attached to the unit</strong>Separate line item, visually nested under the unit, with a "Free with your unit" badge and a $0.00 price.</div>
+      <div class="note"><b class="n">6</b><strong>Frequency shown on the line</strong>Chosen on the product page and shown here, with the price of the next deliveries.</div>
+      <div class="note"><b class="n">7</b><strong>Remove = gone</strong>Removing the filter keeps it removed. To get it again, add the unit from the product page with the box checked.</div>
+      <div class="note"><b class="n">8</b><strong>Remove the unit</strong>The free filter is removed automatically, no orphan subscription left in the cart.</div>
+      <div class="note"><b class="n">9</b><strong>Same pattern as Premium Delivery</strong>Pre-selected with a clear way out, like the existing "Checkout without premium delivery &amp; protection" link.</div>
+    </div>
+  </section>
+
+  <!-- ===== 04 CART PAGE ===== -->
+  <section class="section" id="cartpage">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Cart page</h2>
+      <p>Same logic as the side cart, in the existing cart table. Shares the state above.</p>
+    </div>
+    <div class="browser">
+      <div class="browser-bar"><i></i><i></i><i></i><span>heatandcool.com/cart</span></div>
+      <div class="site">
+        <div class="s-header">
+          <div class="s-logo" data-logo></div>
+          <div class="s-search">What can we help you find?</div>
+          <div class="s-cart" data-cart-count>Cart 0</div>
+        </div>
+        <div class="cartpage" data-cartpage></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><b class="n">10</b><strong>Terms next to the price</strong>"Free today, then $40.50 every N days. Skip or cancel anytime" under the filter line.</div>
+      <div class="note"><b class="n">11</b><strong>Consent already on the page</strong>The cart already shows the recurring-purchase consent text for subscriptions. The free filter uses the same flow.</div>
+    </div>
+  </section>
+
+  <!-- ===== 05 RULES ===== -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">05</span>
+      <h2>Behavior rules</h2>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="tag">Product page</span><h3>Customer unchecks the box</h3><p>Only the unit is added to the cart.</p><div class="res">Result: <b>no filter, no subscription</b></div></div>
+      <div class="card"><span class="tag">Cart</span><h3>Customer removes the filter</h3><p>The filter stays removed and is not added back automatically.</p><div class="res">Result: <b>unit only</b></div></div>
+      <div class="card"><span class="tag">Cart</span><h3>Customer removes the unit</h3><p>The free filter is removed together with the unit.</p><div class="res">Result: <b>empty cart, no orphan subscription</b></div></div>
+      <div class="card"><span class="tag">Product page</span><h3>Same filter from "Filters"</h3><p>A filter added from the Filters section is a regular purchase and is not free.</p><div class="res">Result: <b>regular price, separate line</b></div></div>
+      <div class="card"><span class="tag">Checkout</span><h3>Free only with the unit</h3><p>The $0 price is a checkout discount that only applies when the matching unit is in the order.</p><div class="res">Result: <b>a free filter cannot be bought on its own</b></div></div>
+      <div class="card"><span class="tag">After the order</span><h3>Next deliveries</h3><p>Regular subscription price at the chosen frequency. Customer can skip, change frequency or cancel in the Recharge portal.</p><div class="res">Result: <b>$40.50 every 60 / 90 / 180 days</b></div></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" data-toast></div>
+
+<script>
+(function () {
+  var CDN = 'https://cdn.shopify.com/s/files/1/0540/2837/0097/files/';
+  var IMG = {
+    unit:  CDN + '218_12_12.png?v=1782245682&width=900',
+    unit2: CDN + '52TOpen_ad2a1196-983b-4f79-abda-e0f4635702d0.png?v=1780078591&width=300',
+    unit3: CDN + 'KIWP09H2-41Tfront.png?v=1780078601&width=300',
+    unit4: CDN + 'KIWP09H2-41T-front-left.png?v=1780078608&width=300',
+    filter: CDN + 'carbon2_20c9d4b8-86de-4c23-8dff-c86b83073ad5.png?v=1749762220&width=300'
+  };
+  var PLANS = [
+    { days: 60,  name: 'Every 60 days', who: 'Pet owners, allergy relief' },
+    { days: 90,  name: 'Every 90 days', who: 'Standard home, office' },
+    { days: 180, name: 'Every 180 days', who: 'Vacation homes, low usage' }
+  ];
+  var UNIT = { title: 'Klimaire DIY 18,000 BTU 2-Zone Regular Heat Wall Mounted Mini Split Heat Pump | 24 SEER2 | 12k + 12k | R454B', price: 2229, compare: 2997, sku: 'KMPS2W1152' };
+  var FILTER = { title: 'Activated Carbon Fiber Ductless Mini-split Air Filter | Qty 2', sku: 'KAC1514', regular: 45, sub: 40.5 };
+  var DELIVERY = 149;
+
+  var state = { checked: true, freq: 90, unit: true, filter: true, filterRemoved: false };
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var money = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var plan = function () { return PLANS.filter(function (p) { return p.days === state.freq; })[0]; };
+
+  // static images + logo
+  $$('[data-img]').forEach(function (el) { el.src = IMG[el.getAttribute('data-img')]; el.loading = 'lazy'; });
+  var logo = $('#logo-svg').innerHTML;
+  $$('[data-logo]').forEach(function (el) { el.innerHTML = logo; });
+
+  function options(withPrice, compact) {
+    return PLANS.map(function (p) {
+      var label = compact ? p.name : p.name + ' (' + p.who + ')' + (withPrice ? ' - then ' + money(FILTER.sub) + ' / delivery' : '');
+      return '<option value="' + p.days + '"' + (p.days === state.freq ? ' selected' : '') + '>' + label + '</option>';
+    }).join('');
+  }
+
+  // ---------- product page block ----------
+  function renderFF() {
+    $$('[data-ff]').forEach(function (host) {
+      host.innerHTML =
+        '<div class="ff' + (state.checked ? '' : ' off') + '">' +
+          '<div class="ff-head" role="checkbox" tabindex="0" aria-checked="' + state.checked + '" data-toggle>' +
+            '<span class="ff-cb"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.5"><path d="M3 8.5l3 3 7-7"/></svg></span>' +
+            '<span class="ff-title">Get your first filter free</span>' +
+          '</div>' +
+          '<div class="ff-off-hint">Free filter not included. Check the box to get your first filter <b>FREE</b> (' + money(FILTER.regular) + ' value).</div>' +
+          '<div class="ff-collapse">' +
+            '<div class="ff-body">' +
+              '<img class="ff-img" src="' + IMG.filter + '" alt="">' +
+              '<div><div class="ff-name">' + FILTER.title + '</div><div class="ff-price">$0.00</div></div>' +
+            '</div>' +
+            '<label class="ff-lbl">Replacement frequency</label>' +
+            '<select class="sel" data-freq>' + options(true) + '</select>' +
+            '<div class="ff-note">Your first filter ships free with this unit. After that, a replacement filter is sent every ' + state.freq + ' days for ' + money(FILTER.sub) + '. Change frequency, skip, or cancel anytime. Uncheck to skip the free filter.</div>' +
+          '</div>' +
+        '</div>';
+    });
+  }
+
+  // ---------- carts ----------
+  function itemsCount() { return (state.unit ? 1 : 0) + (state.unit && state.filter ? 1 : 0); }
+  function subtotal() { return state.unit ? UNIT.price : 0; }
+
+  function childLine(compact) {
+    return '<div class="child">' +
+      '<img src="' + IMG.filter + '" alt="">' +
+      '<div class="c-main">' +
+        '<span class="badge">Free with your unit</span>' +
+        '<div class="c-title">' + FILTER.title + '</div>' +
+        '<div class="c-row"><div class="c-freq"><span>Subscription:</span> ' + freqText(compact) + '</div><span class="c-price">$0.00</span></div>' +
+        '<div class="c-terms">Free today, then ' + money(FILTER.sub) + ' every ' + state.freq + ' days. Skip or cancel anytime.</div>' +
+        '<div style="margin-top:6px;display:flex;align-items:center;justify-content:flex-end"><button class="remove" data-remove="filter">Remove</button><span class="pin inline">7</span></div>' +
+      '</div></div>';
+  }
+  function freqText(compact) {
+    return 'Delivery every ' + state.freq + ' days' + (compact ? '' : ' - ' + plan().who);
+  }
+
+  function renderDrawer(host) {
+    var mobile = host.getAttribute('data-drawer') === 'mob';
+    var head = '<div class="d-head"><h3>Your cart</h3><span class="d-count">' + itemsCount() + '</span><a>View cart</a><span class="x">&times;</span></div>';
+    if (!state.unit) {
+      host.innerHTML = head + '<div class="d-body"><div class="empty"><h4>Your cart is empty</h4>' +
+        (state.lastRemovedUnit ? '<div>The free filter was removed together with the unit.</div>' : '') +
+        '<button data-act="reset">Reset demo</button></div></div>';
+      return;
+    }
+    var unit =
+      '<div class="zone" style="margin:10px 8px 0"><span class="pin">8</span>' +
+      '<div class="item">' +
+        '<img class="item-img" src="' + IMG.unit + '" alt="">' +
+        '<div style="flex:1;min-width:0">' +
+          '<div class="item-title">' + UNIT.title + '</div>' +
+          '<div class="item-meta">SKU: ' + UNIT.sku + '<br>Brand: Klimaire</div>' +
+          '<div class="item-price"><span class="p">' + money(UNIT.price) + '</span><span class="o">' + money(UNIT.compare) + '</span><span class="q">Qty: 1</span><button class="remove" data-remove="unit">Remove</button></div>' +
+        '</div>' +
+      '</div></div>';
+    var filter = state.filter
+      ? '<div class="zone" style="margin:4px 8px 0"><span class="pin">5</span><span class="pin r">6</span>' + childLine(mobile) + '</div>'
+      : '';
+    var warranty = '<div class="warranty"><h4>Add in-home extended parts &amp; labor warranty from</h4><div class="w-opts"><div>2 Years<b>$149.00</b></div><div>4 Years<b>$179.00</b></div><div>5 Years<b>$279.00</b></div><div>10 Years<b>$699.00</b></div></div></div>';
+    var foot =
+      '<div class="d-foot">' +
+        '<div class="sub-row"><h4>Subtotal</h4><span>' + money(subtotal()) + '</span></div>' +
+        '<small>Taxes and shipping calculated at checkout</small>' +
+        '<div class="zone"><span class="pin r">9</span>' +
+          '<div class="prem"><div class="prem-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><div><h5>Heat &amp; Cool Premium Delivery</h5><p>Hassle Free Protection from Damage, Loss, Theft &amp; Curbside Lift Gate Delivery</p></div><span class="pp">' + money(DELIVERY) + '</span></div>' +
+          '<button class="checkout">Protected checkout &nbsp;&mdash;&nbsp; ' + money(subtotal() + DELIVERY) + '</button>' +
+          '<span class="opt-out">Checkout without premium delivery &amp; protection</span>' +
+        '</div>' +
+      '</div>';
+    host.innerHTML = head + '<div class="d-body">' + unit + filter + (mobile ? '' : warranty) + '</div>' + foot;
+  }
+
+  function renderCartPage(host) {
+    var rows;
+    if (!state.unit) {
+      rows = '<div class="empty"><h4>Your cart is empty</h4>' +
+        (state.lastRemovedUnit ? '<div>The free filter was removed together with the unit.</div>' : '') +
+        '<button data-act="reset">Reset demo</button></div>';
+    } else {
+      var child = state.filter
+        ? '<div class="ct-child zone"><span class="pin">10</span>' +
+            '<div class="ct-prod"><img src="' + IMG.filter + '" alt=""><div style="min-width:0">' +
+              '<span class="badge">Free with your unit</span>' +
+              '<div class="ct-title">' + FILTER.title + '</div>' +
+              '<div class="c-freq" style="margin-top:4px"><span>Subscription:</span> ' + freqText(false) + '</div>' +
+              '<div class="c-terms" style="font-size:11px;color:var(--grey);margin-top:2px">Free today, then ' + money(FILTER.sub) + ' every ' + state.freq + ' days. Skip or cancel anytime.</div>' +
+              '<div style="margin-top:4px"><button class="remove" style="margin-left:0" data-remove="filter">Remove</button></div>' +
+            '</div></div>' +
+            '<span class="num free">$0.00</span>' +
+            '<span class="num" style="font-family:var(--f-secondary);font-size:14px">1</span>' +
+            '<span class="num free">$0.00</span>' +
+          '</div>'
+        : '';
+      rows =
+        '<div class="ct-head"><span>Product</span><span>Price</span><span>Quantity</span><span>Subtotal</span></div>' +
+        '<div class="ct-row">' +
+          '<div class="ct-prod"><img src="' + IMG.unit + '" alt=""><div>' +
+            '<div class="ct-title">' + UNIT.title + '</div>' +
+            '<div class="item-meta"><b>SKU:</b> ' + UNIT.sku + '<br><b>Brand:</b> Klimaire</div>' +
+            '<div class="checks">&#10003; 90-Day Returns &nbsp; &#10003; PRICE Match Plus &nbsp; &#10003; 5 Year Parts 7 Year Compressor Warranty</div>' +
+            '<div style="margin-top:8px"><button class="remove" style="margin-left:0" data-remove="unit">Remove</button></div>' +
+          '</div></div>' +
+          '<span class="num">' + money(UNIT.price) + '</span>' +
+          '<div class="ct-qty"><i>&minus;</i><span>1</span><i>+</i></div>' +
+          '<span class="num">' + money(UNIT.price) + '</span>' +
+          child +
+        '</div>';
+    }
+    var sum =
+      '<div class="sum">' +
+        '<div class="r"><span>Subtotal</span><span>' + money(subtotal()) + '</span></div>' +
+        '<div class="r" style="font-size:12px;color:var(--grey)"><span>Taxes and shipping calculated at checkout</span></div>' +
+        '<div class="total"><span>TOTAL</span><span>' + money(subtotal()) + '</span></div>' +
+        '<div class="prem" style="margin-top:10px"><div class="prem-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><div><h5>Heat &amp; Cool Premium Delivery</h5><p>Protection &amp; Lift Gate Delivery</p></div><span class="pp">' + money(DELIVERY) + '</span></div>' +
+        '<button class="checkout">Protected checkout | ' + money(subtotal() + (state.unit ? DELIVERY : 0)) + '</button>' +
+        '<span class="opt-out">Checkout without premium delivery &amp; protection</span>' +
+        '<div class="zone" style="margin-top:16px"><span class="pin">11</span><div class="consent" style="margin:0">One or more of the items in your cart is a deferred, subscription, or recurring purchase. By continuing, I agree to the <u>cancellation policy</u> and authorize you to charge my payment method at the prices, frequency and dates listed on this page until my order is fulfilled or I cancel, if permitted.</div></div>' +
+      '</div>';
+    host.innerHTML = '<div>' + rows + '</div>' + sum;
+  }
+
+  function renderState() {
+    var s = !state.unit ? 'Cart is empty' :
+      state.filter ? 'Cart: <b>unit</b> + <b>free filter</b> (' + plan().name.toLowerCase() + ')' :
+      'Cart: <b>unit only</b>';
+    $('[data-state]').innerHTML = s;
+    $$('[data-cart-count]').forEach(function (el) { el.textContent = 'Cart ' + itemsCount(); });
+    $$('[data-cart-count-m]').forEach(function (el) { el.textContent = itemsCount(); });
+  }
+
+  function render() {
+    renderFF();
+    $$('[data-drawer]').forEach(renderDrawer);
+    renderCartPage($('[data-cartpage]'));
+    renderState();
+  }
+
+  function toast(msg) {
+    var t = $('[data-toast]');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast.t);
+    toast.t = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  // ---------- events ----------
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-toggle],[data-atc],[data-remove],[data-act]');
+    if (!t) return;
+    if (t.hasAttribute('data-toggle')) {
+      state.checked = !state.checked;
+      renderFF();
+      return;
+    }
+    if (t.hasAttribute('data-atc')) {
+      state.unit = true;
+      state.filter = state.checked;
+      state.lastRemovedUnit = false;
+      render();
+      toast(state.checked ? 'Added: Klimaire 18K + free filter (' + plan().name.toLowerCase() + ')' : 'Added: Klimaire 18K (no filter)');
+      setTimeout(function () { $('#sidecart').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 350);
+      return;
+    }
+    var rem = t.getAttribute('data-remove');
+    if (rem === 'filter') { state.filter = false; render(); toast('Free filter removed. It will not be re-added.'); return; }
+    if (rem === 'unit') { state.unit = false; state.filter = false; state.lastRemovedUnit = true; render(); toast('Unit removed. The free filter was removed with it.'); return; }
+    var act = t.getAttribute('data-act');
+    if (act === 'reset') { state.unit = true; state.filter = true; state.checked = true; state.lastRemovedUnit = false; render(); }
+    if (act === 'no-filter') { state.unit = true; state.filter = false; state.lastRemovedUnit = false; render(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.hasAttribute && e.target.hasAttribute('data-toggle')) {
+      e.preventDefault();
+      state.checked = !state.checked;
+      renderFF();
+    }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.hasAttribute('data-freq')) {
+      state.freq = parseInt(e.target.value, 10);
+      render();
+    }
+  });
+
+  render();
+
+  // start the mobile product page scrolled to the free filter block
+  window.addEventListener('load', function () {
+    var body = $('#pdp .phone-body');
+    var ff = $('[data-ff="mob"]');
+    if (body && ff) body.scrollTop = ff.getBoundingClientRect().top - body.getBoundingClientRect().top - 230;
+  });
+})();
+</script>
+</body>
+</html>
